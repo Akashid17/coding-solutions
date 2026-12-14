@@ -30,7 +30,7 @@ For each query, print the corresponding series on a new line. Each series must b
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T18:51:53.782Z  
+**Submitted:** 2026-12-14T18:53:36.841Z  
 
 ```java
 import java.util.*;
@@ -48,8 +48,8 @@ class Solution{
             
             for(int j = 0; j < n; j++){
                 int power = (int) Math.pow(2, j);
-                sum = sum + power*b;
-                System.out.print(sum+"\t"); 
+                sum += (1 << j) * b;  // 2^j * b
+                System.out.print(sum + " ");
             }
             System.out.println();
         }
