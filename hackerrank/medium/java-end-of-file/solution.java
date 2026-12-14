@@ -14,5 +14,6 @@ public class Solution {
             
             lineNum += 1;
         }
+        sobj.close();
     }
 }
