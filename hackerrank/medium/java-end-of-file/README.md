@@ -29,7 +29,7 @@ For each line, print the line number, followed by a single space, and then the l
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:14:30.008Z  
+**Submitted:** 2026-12-14T19:14:52.050Z  
 
 ```java
 import java.io.*;
@@ -48,6 +48,7 @@ public class Solution {
             
             lineNum += 1;
         }
+        sobj.close();
     }
 }
 
