@@ -13,8 +13,8 @@ class Solution{
             
             for(int j = 0; j < n; j++){
                 int power = (int) Math.pow(2, j);
-                sum = sum + power*b;
-                System.out.print(sum+"\t"); 
+                sum += (1 << j) * b;  // 2^j * b
+                System.out.print(sum + " ");
             }
             System.out.println();
         }
