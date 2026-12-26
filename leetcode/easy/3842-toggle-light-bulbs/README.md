@@ -53,35 +53,33 @@ Return the list of integers denoting the light bulbs that are on in the end, **s
 ## Solution
 
 **Language:** Java  
-**Runtime:** 9 ms (beats 20.94%)  
-**Memory:** 46.5 MB (beats 20.94%)  
-**Submitted:** 2026-12-26T15:24:52.719Z  
+**Runtime:** 8 ms (beats 40.12%)  
+**Memory:** 46.2 MB (beats 53.10%)  
+**Submitted:** 2026-12-26T15:25:55.416Z  
 
 ```java
+import java.util.*;
+
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
 
-        List<Integer> lights = new ArrayList<>();
+        Set<Integer> lights = new HashSet<>();
 
-        for(int i = 0; i < bulbs.size(); i++)
-        {
-            int n = bulbs.get(i);
-            
-            if(lights.contains(n)){
-                lights.remove(lights.indexOf(n));
-            }else{
-                lights.add(n);
+        for (int n : bulbs) {
+
+            if (!lights.add(n)) {
+                lights.remove(n);
             }
-
-            
-            
         }
 
-        lights.sort(null);
-        
-        return lights;
+        List<Integer> result = new ArrayList<>(lights);
+
+        result.sort(null);
+
+        return result;
     }
 }
+
 ```
 
 ---
