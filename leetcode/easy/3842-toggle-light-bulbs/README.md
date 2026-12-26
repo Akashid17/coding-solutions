@@ -54,8 +54,8 @@ Return the list of integers denoting the light bulbs that are on in the end, **s
 
 **Language:** Java  
 **Runtime:** 8 ms (beats 40.12%)  
-**Memory:** 46.2 MB (beats 53.10%)  
-**Submitted:** 2026-12-26T15:25:55.416Z  
+**Memory:** 46.8 MB (beats 10.91%)  
+**Submitted:** 2026-12-26T15:26:23.902Z  
 
 ```java
 import java.util.*;
@@ -63,7 +63,7 @@ import java.util.*;
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
 
-        Set<Integer> lights = new HashSet<>();
+        Set<Integer> lights = new TreeSet<>();
 
         for (int n : bulbs) {
 
@@ -72,11 +72,7 @@ class Solution {
             }
         }
 
-        List<Integer> result = new ArrayList<>(lights);
-
-        result.sort(null);
-
-        return result;
+        return new ArrayList<>(lights);
     }
 }
 
