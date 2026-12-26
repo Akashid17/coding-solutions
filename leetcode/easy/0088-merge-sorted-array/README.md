@@ -62,28 +62,29 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 19.02%)  
-**Memory:** 43.6 MB (beats 15.76%)  
-**Submitted:** 2026-12-26T18:12:56.973Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 43.4 MB (beats 26.77%)  
+**Submitted:** 2026-12-26T18:16:56.922Z  
 
 ```java
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
 
-        for(int i = m, j = 0; i < m+n; i++){
-            nums1[i] = nums2[j++];
-        }
+        int i = m - 1;
+        int j = n - 1;
+        int k = m + n - 1;
 
-            for(int j = 0; j < m+n-1; j++){
-                for(int i = 0; i < m+n-1; i++){
-                    int temp = 0;
+        while (j >= 0) {
 
-                if(nums1[i] > nums1[i+1]){
-                    temp = nums1[i];
-                    nums1[i] = nums1[i+1];
-                    nums1[i+1] = temp;
-                }
+            if (i >= 0 && nums1[i] > nums2[j]) {
+                nums1[k] = nums1[i];
+                i--;
+            } else {
+                nums1[k] = nums2[j];
+                j--;
             }
+
+            k--;
         }
     }
 }
