@@ -3,7 +3,7 @@ import java.util.*;
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
 
-        Set<Integer> lights = new HashSet<>();
+        Set<Integer> lights = new TreeSet<>();
 
         for (int n : bulbs) {
 
@@ -12,10 +12,6 @@ class Solution {
             }
         }
 
-        List<Integer> result = new ArrayList<>(lights);
-
-        result.sort(null);
-
-        return result;
+        return new ArrayList<>(lights);
     }
 }
