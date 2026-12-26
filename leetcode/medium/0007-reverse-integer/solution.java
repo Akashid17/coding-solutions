@@ -1,24 +1,27 @@
 class Solution {
     public int reverse(int x) {
+
         int num = 0;
-        boolean flag = true;
 
-        if(x < 0){
-            x = -x;
-            flag = false;
-        }
+        while (x != 0) {
 
-        while(x > 0){
-            
             int digit = x % 10;
-            
-            num = (num*10)+digit;
+
+            if (num > Integer.MAX_VALUE / 10 ||
+               (num == Integer.MAX_VALUE / 10 && digit > 7)) {
+                return 0;
+            }
+
+            if (num < Integer.MIN_VALUE / 10 ||
+               (num == Integer.MIN_VALUE / 10 && digit < -8)) {
+                return 0;
+            }
+
+            num = (num * 10) + digit;
 
             x /= 10;
         }
-        if(flag){
-            return num;
-        }
-        return -num;
+
+        return num;
     }
 }
