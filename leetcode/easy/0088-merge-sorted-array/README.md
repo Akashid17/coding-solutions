@@ -62,9 +62,9 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.9 MB  
-**Submitted:** 2026-12-26T18:10:48.832Z  
+**Runtime:** 3 ms (beats 19.02%)  
+**Memory:** 43.6 MB (beats 15.76%)  
+**Submitted:** 2026-12-26T18:12:56.973Z  
 
 ```java
 class Solution {
@@ -74,17 +74,17 @@ class Solution {
             nums1[i] = nums2[j++];
         }
 
-        for(int i = 0; i < m+n-1; i++){
-            int temp = 0;
+            for(int j = 0; j < m+n-1; j++){
+                for(int i = 0; i < m+n-1; i++){
+                    int temp = 0;
 
-            if(nums1[i] > nums1[i+1]){
-                temp = nums1[i];
-                nums1[i] = nums1[i+1];
-                nums1[i+1] = temp;
+                if(nums1[i] > nums1[i+1]){
+                    temp = nums1[i];
+                    nums1[i] = nums1[i+1];
+                    nums1[i+1] = temp;
+                }
             }
         }
-
-        System.out.println(nums1);
     }
 }
 ```
